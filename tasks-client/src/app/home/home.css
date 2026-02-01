@@ -1,0 +1,94 @@
+.home-shell {
+  min-height: calc(100vh - 100px); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+}
+
+.home-content {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 100px 80px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  max-width: 800px;
+  color: white;
+  animation: fadeIn 1s ease-out;
+}
+
+.main-title {
+  font-size: 80px; /* גדול ומרשים */
+  font-weight: 900;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
+}
+
+.tagline {
+  font-size: 22px;
+  color: #94a3b8;
+  margin-bottom: 40px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.glowing-line {
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  margin: 0 auto 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+  animation: pulseGlow 2s infinite;
+}
+
+.description {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+
+/* כפתור כניסה מעוצב */
+.start-btn {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: white;
+  border: none;
+  padding: 18px 45px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.start-btn:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 15px 30px rgba(56, 189, 248, 0.5);
+  filter: brightness(1.1);
+}
+
+/* אנימציות */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scaleX(1); opacity: 0.8; }
+  50% { transform: scaleX(1.2); opacity: 1; }
+}

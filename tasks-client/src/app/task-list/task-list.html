@@ -1,0 +1,67 @@
+<div class="task-list-container">
+  <h2>רשימת המשימות שלי</h2>
+
+  <div class="filters-row">
+    <div class="input-with-icon search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="חיפוש חופשי..." 
+        [(ngModel)]="searchTerm" 
+        (input)="applyFilters()" 
+        class="search-input"
+      >
+    </div>
+
+    <div class="input-with-icon">
+      <i class="fas fa-info-circle"></i>
+      <select [(ngModel)]="filterStatus" (change)="applyFilters()" class="filter-select">
+        <option [value]="0">כל הסטטוסים</option>
+        <option [value]="1">לביצוע</option>
+        <option [value]="2">בתהליך</option>
+        <option [value]="3">הושלם</option>
+      </select>
+    </div>
+
+    <div class="input-with-icon">
+      <i class="fas fa-layer-group"></i>
+      <select [(ngModel)]="filterPriority" (change)="applyFilters()" class="filter-select">
+        <option [value]="0">כל העדיפויות</option>
+        <option [value]="1">נמוכה</option>
+        <option [value]="2">בינונית</option>
+        <option [value]="3">גבוהה</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <p>🔄 טוען משימות...</p>
+  </div>
+  
+  <div class="empty-state" *ngIf="!isLoading && tasks.length === 0">
+    <p>לא נמצאו משימות שתואמות לחיפוש שלך.</p>
+  </div>
+
+  <div class="tasks-grid" *ngIf="!isLoading">
+    <div class="task-card" *ngFor="let t of tasks">
+      <div class="task-info">
+        <h3>{{ t.Title }}</h3>
+        <p>{{ t.Description }}</p>
+      </div>
+
+      <div class="task-meta">
+        <span class="badge status-badge">
+          {{ getStatusText(t.StatusId) }}
+        </span>
+        <span class="badge" [ngClass]="getPriorityClass(t.PriorityId)">
+          {{ getPriorityText(t.PriorityId) }}
+        </span>
+      </div>
+
+      <div class="task-actions">
+        <button class="btn-action btn-edit" (click)="editTask(t)">✏️ ערוך</button>
+        <button class="btn-action btn-delete" (click)="deleteTask(t)">🗑️ מחק</button>
+      </div>
+    </div>
+  </div>
+</div>

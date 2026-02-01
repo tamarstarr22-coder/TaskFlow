@@ -1,0 +1,156 @@
+.task-list-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+  color: #ecf0f1;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #ffffff, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+
+.filters-row {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 40px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon i {
+  position: absolute;
+  right: 15px;
+  color: #38bdf8;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* עיצוב חיפוש וסלקטים */
+.search-input, .filter-select {
+  background: #0f172a !important;
+  color: white !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  padding: 12px 40px 12px 15px !important; /* רווח לאייקון מצד ימין */
+  border-radius: 12px !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  appearance: none;
+}
+
+.search-box { flex: 2; }
+.search-input { width: 100%; }
+
+.search-input:focus, .filter-select:focus {
+  outline: none;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.05) !important;
+}
+
+/* כרטיסיות משימה */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+/* תיקון נראות הטקסט בתוך רשימת הבחירה */
+.filter-select option {
+  background-color: #0f172a; /* רקע כהה עמוק בתוך הרשימה */
+  color: #ffffff; /* טקסט לבן וברור */
+  padding: 10px;
+}
+
+/* במידה והדפדפן מתעקש על רקע לבן, זה יבטיח שהטקסט יהיה כהה */
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  .filter-select option {
+    color: #ffffff;
+    background-color: #0f172a;
+  }
+}
+
+/* שדרוג נוסף למראה התיבה עצמה */
+.filter-select {
+  cursor: pointer;
+  /* מניעת הבהוב לבן בזמן לחיצה */
+  outline: none;
+}
+.badge {
+  padding: 6px 14px;
+  border-radius: 8px; /* מראה קצת יותר מרובע ומודרני מצ'יפ עגול */
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.2); /* עומק עדין */
+}
+
+/* הוספת זוהר קטן לצבעים של העדיפויות */
+.priority-high { 
+  background-color: #e74c3c; 
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.3); 
+}
+.priority-medium { 
+  background-color: #f39c12; 
+  box-shadow: 0 0 10px rgba(243, 156, 18, 0.3); 
+}
+.priority-low { 
+  background-color: #27ae60; 
+  box-shadow: 0 0 10px rgba(39, 174, 96, 0.3); 
+}
+
+.task-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  border-color: #38bdf8;
+}
+
+.task-info h3 { margin-bottom: 10px; color: #38bdf8; font-size: 1.4rem; }
+.task-info p { color: #bdc3c7; line-height: 1.5; }
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.badge { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+.priority-low { background: #27ae60; color: white; }
+.priority-medium { background: #f39c12; color: white; }
+.priority-high { background: #e74c3c; color: white; }
+.status-badge { background: rgba(255,255,255,0.1); color: #fff; }
+
+.task-actions { display: flex; gap: 10px; margin-top: 15px; }
+.btn-action { flex: 1; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn-edit { background: rgba(56, 189, 248, 0.1); color: #38bdf8; }
+.btn-delete { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
